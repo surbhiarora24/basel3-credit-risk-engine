@@ -29,9 +29,7 @@ thin_border = Border(
     bottom=Side(style="thin", color="BFBFBF")
 )
 
-# ==========================================
 # TAB 1: Executive RAROC & Cutoff Model
-# ==========================================
 ws1 = wb.active
 ws1.title = "Executive_RAROC_Model"
 
@@ -104,9 +102,8 @@ for c in range(1, 12):
     ws1.cell(row=tot_row, column=c).font = bold_font
     ws1.cell(row=tot_row, column=c).border = thin_border
 
-# ==========================================
+
 # TAB 2: Two-Way RAROC Sensitivity Matrix
-# ==========================================
 ws2 = wb.create_sheet(title="TwoWay_Sensitivity_Matrix")
 ws2["A1"] = "TWO-WAY SENSITIVITY: PORTFOLIO RAROC (PD MULTIPLIER VS. LGD ASSUMPTION)"
 ws2["A1"].font = Font(name="Calibri", size=13, bold=True, color="1F4E78")
@@ -159,9 +156,7 @@ for i, mult in enumerate(pd_mults, 10):
         elif mult >= 1.5 or lgd_vals[j-2] >= 0.65:
             f_cell.fill = red_fill
 
-# ==========================================
 # TAB 3: Securitization Waterfall & MRM
-# ==========================================
 ws3 = wb.create_sheet(title="Tranche_Waterfall_MRM")
 ws3["A1"] = "STRUCTURED FINANCE TRANCHE WATERFALL (5,000 MONTE CARLO SIMULATIONS)"
 ws3["A1"].font = Font(name="Calibri", size=13, bold=True, color="1F4E78")
